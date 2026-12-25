@@ -1,0 +1,7 @@
+streamlit
+numpy
+opencv-python-headless
+cryptography
+reedsolo
+scikit-image
+pandas

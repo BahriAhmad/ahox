@@ -1,0 +1,379 @@
+{
+  "media": "KNUS",
+  "media_name": "Kabar Nusantara (demo)",
+  "video_id": "A7F3K2",
+  "title": "Banjir di Kota Contoh, warga mengungsi",
+  "date": "2026-12-18",
+  "message": "014b4e5553413746334b32013529622642616e6a6972206469204b6f746120436f6e746f682c207761726761206d656e67756e677369a9fb5148000000000000",
+  "delta": 10,
+  "fps": 30.0,
+  "frames": 2720,
+  "total_segments": 91,
+  "segments": [
+    {
+      "seg": 0,
+      "phash": "a6d7c79018f0e2ea"
+    },
+    {
+      "seg": 1,
+      "phash": "a6d7c79018f0e2ea"
+    },
+    {
+      "seg": 2,
+      "phash": "a6d7c79018f0e2ea"
+    },
+    {
+      "seg": 3,
+      "phash": "a6d7c79018f0e2ea"
+    },
+    {
+      "seg": 4,
+      "phash": "a6d7c79018f0e2ea"
+    },
+    {
+      "seg": 5,
+      "phash": "a6d7c79018f0e2ea"
+    },
+    {
+      "seg": 6,
+      "phash": "a6d7c79018f0e2ea"
+    },
+    {
+      "seg": 7,
+      "phash": "a6d7c79018f0e2ea"
+    },
+    {
+      "seg": 8,
+      "phash": "a6d7c79018f0e2ea"
+    },
+    {
+      "seg": 9,
+      "phash": "a6d7c79018f0e2ea"
+    },
+    {
+      "seg": 10,
+      "phash": "a6d7c79018f0e2ea"
+    },
+    {
+      "seg": 11,
+      "phash": "a6d7c79018f0e2ea"
+    },
+    {
+      "seg": 12,
+      "phash": "a6d7c79018f0e2ea"
+    },
+    {
+      "seg": 13,
+      "phash": "a6d7c79018f0e2ea"
+    },
+    {
+      "seg": 14,
+      "phash": "a6d7c79018f0e2ea"
+    },
+    {
+      "seg": 15,
+      "phash": "a6d7c79018f0e2ea"
+    },
+    {
+      "seg": 16,
+      "phash": "a4d7c79018f0e6ea"
+    },
+    {
+      "seg": 17,
+      "phash": "a4d7c79018f0e6ea"
+    },
+    {
+      "seg": 18,
+      "phash": "a6d7c79018f0e2ea"
+    },
+    {
+      "seg": 19,
+      "phash": "a6d7c79018f0e2ea"
+    },
+    {
+      "seg": 20,
+      "phash": "a6d7c79018f0e2ea"
+    },
+    {
+      "seg": 21,
+      "phash": "a6d7c79018f0e2ea"
+    },
+    {
+      "seg": 22,
+      "phash": "a6d7c79018f0e2ea"
+    },
+    {
+      "seg": 23,
+      "phash": "a6d7c79018f0e2ea"
+    },
+    {
+      "seg": 24,
+      "phash": "a6d7c79018f0e2ea"
+    },
+    {
+      "seg": 25,
+      "phash": "86d7e592d8f030ea"
+    },
+    {
+      "seg": 26,
+      "phash": "83d7e5d6d09830f8"
+    },
+    {
+      "seg": 27,
+      "phash": "87d7e5d6c0b030f8"
+    },
+    {
+      "seg": 28,
+      "phash": "87d7e5d6c0b030f8"
+    },
+    {
+      "seg": 29,
+      "phash": "87d7e5d6c0b030f8"
+    },
+    {
+      "seg": 30,
+      "phash": "87d7e5d6c0b030f8"
+    },
+    {
+      "seg": 31,
+      "phash": "83d7e5d6d19030f8"
+    },
+    {
+      "seg": 32,
+      "phash": "83d7e5d6d0f0309a"
+    },
+    {
+      "seg": 33,
+      "phash": "86d7e5d6d8f0308a"
+    },
+    {
+      "seg": 34,
+      "phash": "87d7e5d6d0f03098"
+    },
+    {
+      "seg": 35,
+      "phash": "86d7e5d6d0f83098"
+    },
+    {
+      "seg": 36,
+      "phash": "87d7e5d6d0f83088"
+    },
+    {
+      "seg": 37,
+      "phash": "87d7e5d6d0f83088"
+    },
+    {
+      "seg": 38,
+      "phash": "86d7e5d6d0f8308a"
+    },
+    {
+      "seg": 39,
+      "phash": "87d7e5d6d0f83088"
+    },
+    {
+      "seg": 40,
+      "phash": "83d7e5d6d0f83098"
+    },
+    {
+      "seg": 41,
+      "phash": "82d7e5d4d0f830f8"
+    },
+    {
+      "seg": 42,
+      "phash": "83d7e5d4d0f030f8"
+    },
+    {
+      "seg": 43,
+      "phash": "83d7e5d4d0b830f8"
+    },
+    {
+      "seg": 44,
+      "phash": "87d7e5d6d0f83088"
+    },
+    {
+      "seg": 45,
+      "phash": "87d7e5d4d0f030e8"
+    },
+    {
+      "seg": 46,
+      "phash": "83d7e5d4d0f030ba"
+    },
+    {
+      "seg": 47,
+      "phash": "83d7e5d4d0f830b8"
+    },
+    {
+      "seg": 48,
+      "phash": "83d7e5d4d0f030f8"
+    },
+    {
+      "seg": 49,
+      "phash": "83d7e5d6d0d830b8"
+    },
+    {
+      "seg": 50,
+      "phash": "83d7e5d4d0d830f8"
+    },
+    {
+      "seg": 51,
+      "phash": "83d7e5d4d0d830f8"
+    },
+    {
+      "seg": 52,
+      "phash": "83d7e5d4d0d830f8"
+    },
+    {
+      "seg": 53,
+      "phash": "83d7e5d4d0d830f8"
+    },
+    {
+      "seg": 54,
+      "phash": "83d7e5d4d0d830f8"
+    },
+    {
+      "seg": 55,
+      "phash": "83d7e5d4d0d830f8"
+    },
+    {
+      "seg": 56,
+      "phash": "83d7e5d2d0d830f8"
+    },
+    {
+      "seg": 57,
+      "phash": "83d7e5d4d0d830f8"
+    },
+    {
+      "seg": 58,
+      "phash": "83d7e5d4d0d830f8"
+    },
+    {
+      "seg": 59,
+      "phash": "83d7e5d4d0d830f8"
+    },
+    {
+      "seg": 60,
+      "phash": "83d7e5d4d0d830f8"
+    },
+    {
+      "seg": 61,
+      "phash": "83d7e5d4d0d830f8"
+    },
+    {
+      "seg": 62,
+      "phash": "83d7e5d4d0d830f8"
+    },
+    {
+      "seg": 63,
+      "phash": "83d7e5d4d0d830f8"
+    },
+    {
+      "seg": 64,
+      "phash": "83d7e5d4d0d830f8"
+    },
+    {
+      "seg": 65,
+      "phash": "83d7e5d4d0d830f8"
+    },
+    {
+      "seg": 66,
+      "phash": "83d7e5d4d0d830f8"
+    },
+    {
+      "seg": 67,
+      "phash": "83d7e5d4d0d830f8"
+    },
+    {
+      "seg": 68,
+      "phash": "83d7e5d4d0d830f8"
+    },
+    {
+      "seg": 69,
+      "phash": "83d7e5d4d0d830f8"
+    },
+    {
+      "seg": 70,
+      "phash": "83d7e5d4d0d830f8"
+    },
+    {
+      "seg": 71,
+      "phash": "83d7e5d4d0d830f8"
+    },
+    {
+      "seg": 72,
+      "phash": "83d7e5d4d0d830f8"
+    },
+    {
+      "seg": 73,
+      "phash": "83d7e5d6d09830f8"
+    },
+    {
+      "seg": 74,
+      "phash": "83d7e5d6d09830f8"
+    },
+    {
+      "seg": 75,
+      "phash": "83d7e5d6d0b030f8"
+    },
+    {
+      "seg": 76,
+      "phash": "83d7e5d4d0f030ba"
+    },
+    {
+      "seg": 77,
+      "phash": "83d7e5d6d0f0309a"
+    },
+    {
+      "seg": 78,
+      "phash": "83d7e5d4d0f030f8"
+    },
+    {
+      "seg": 79,
+      "phash": "83d7e5d4d1b030f8"
+    },
+    {
+      "seg": 80,
+      "phash": "87d7e5d4d0b030f8"
+    },
+    {
+      "seg": 81,
+      "phash": "83d7e5d4d0f030f8"
+    },
+    {
+      "seg": 82,
+      "phash": "87d7e5d4d0b030f8"
+    },
+    {
+      "seg": 83,
+      "phash": "83d7e5d6d0b030f8"
+    },
+    {
+      "seg": 84,
+      "phash": "83d7e5d4d1b030f8"
+    },
+    {
+      "seg": 85,
+      "phash": "83d7e4d6d1b030f8"
+    },
+    {
+      "seg": 86,
+      "phash": "87d7e5d6d09030f8"
+    },
+    {
+      "seg": 87,
+      "phash": "83d7e5d6d89030f8"
+    },
+    {
+      "seg": 88,
+      "phash": "83d7e5d6d89030f8"
+    },
+    {
+      "seg": 89,
+      "phash": "87d7e5d4d89030f8"
+    },
+    {
+      "seg": 90,
+      "phash": "87d7e4d6c99030f8"
+    }
+  ],
+  "signature": "158d9d6c2abdf78bec4a42bb26bfb5df617fc16efcecc4be6b92ceac139d3cc8d1b64e16997d29306161d82ec1cf083a2603cb4dbaf6abbceadec271c4374004"
+}

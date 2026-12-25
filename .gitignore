@@ -1,0 +1,12 @@
+# rahasia: kunci privat penerbit
+keys/
+*.private
+
+.venv/
+__pycache__/
+work/
+# > 100 MB, diunggah lewat GitHub Releases
+dist/
+# hasil render explainer
+explainer/*.mp4
+explainer/*.wav

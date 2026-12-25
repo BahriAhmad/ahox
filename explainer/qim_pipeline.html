@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><title>QIM Pipeline (sumber render MP4)</title>
+<style>
+:root{--bg:#0F172A;--bg2:#1E293B;--line:#334155;--txt:#E2E8F0;--mut:#94A3B8;--cy:#38BDF8;--em:#10B981;--am:#F59E0B;--ro:#F43F5E}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1280px;height:720px;background:var(--bg);color:var(--txt);font-family:system-ui,"Segoe UI",Roboto,Arial,sans-serif;overflow:hidden;position:relative}
+.o{position:absolute;opacity:0}
+h1{font-size:38px;font-weight:800;letter-spacing:-.5px}
+.sub{font-size:20px;color:var(--mut);margin-top:6px}
+#head{left:40px;top:28px}
+#left{left:40px;top:140px;width:720px;height:432px}
+#imgbox{position:absolute;inset:0;overflow:hidden;border-radius:10px;border:1px solid var(--line)}
+#wrap{position:absolute;left:0;top:0;width:720px;height:432px;transform-origin:0 0}
+#cv{width:720px;height:432px;display:block}
+#right{left:800px;top:140px;width:440px}
+.eq{font-family:ui-monospace,Consolas,monospace;font-size:21px;line-height:1.45;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:12px}
+.lbl{font-size:16px;color:var(--mut);font-family:system-ui;display:block;margin-bottom:2px}
+.res{border-color:var(--cy);font-size:26px;font-weight:800}
+.cy{color:var(--cy)}.em{color:var(--em)}.am{color:var(--am)}.ro{color:var(--ro)}
+.hdr{font-size:22px;font-weight:800;color:var(--cy);margin-bottom:14px}
+/* panel blok + garis bilangan */
+#blk{left:40px;top:140px;width:720px;height:432px}
+#sw{position:absolute;left:250px;top:10px;width:220px;height:160px;border-radius:12px;border:2px solid var(--cy);box-shadow:0 0 30px rgba(56,189,248,.35)}
+#swl{position:absolute;left:0;right:0;top:182px;text-align:center;font-size:24px;font-weight:800}
+#ruler{position:absolute;left:20px;right:20px;top:300px;height:120px}
+#ruler .ln{position:absolute;left:0;right:0;top:40px;height:4px;background:var(--line)}
+.tk{position:absolute;top:42px;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center}
+.tk b{width:22px;height:22px;border-radius:50%}
+.tk span{position:absolute;top:22px;font-size:22px;font-weight:800}
+.tk em{position:absolute;top:52px;font-style:normal;font-size:15px;font-weight:700;white-space:nowrap}
+#pin{position:absolute;top:-12px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center}
+#pin span{font-weight:800;font-size:18px;white-space:nowrap}
+#pin b{width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 0 16px #fff;margin-top:2px}
+/* slider & toggle */
+#slider{position:absolute;top:0;bottom:0;width:0}
+#slider::before{content:"";position:absolute;top:0;bottom:0;left:-2px;width:4px;background:#fff;box-shadow:0 0 12px rgba(0,0,0,.6)}
+#knob{position:absolute;top:50%;left:-22px;width:44px;height:44px;margin-top:-22px;border-radius:50%;background:#fff;color:#0F172A;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:20px}
+.tag{position:absolute;top:10px;padding:4px 10px;border-radius:6px;background:rgba(15,23,42,.8);font-weight:800;font-size:15px}
+#toggle{left:40px;top:590px;display:flex;align-items:center;gap:12px;font-size:18px;font-weight:700}
+#sw2{width:54px;height:30px;border-radius:15px;background:var(--line);position:relative}
+#sw2 i{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff}
+#cursor{position:absolute;width:26px;height:26px;font-size:26px;pointer-events:none}
+.badge{display:inline-block;padding:8px 14px;border-radius:999px;font-weight:800;font-size:18px;margin:0 8px 10px 0}
+.ok{background:rgba(16,185,129,.15);color:var(--em);border:2px solid var(--em)}
+.inf{background:rgba(56,189,248,.12);color:var(--cy);border:2px solid var(--cy)}
+#gate{position:absolute;left:350px;top:-10px;bottom:-10px;width:12px;border-radius:6px;background:linear-gradient(var(--am),var(--ro));box-shadow:0 0 30px rgba(245,158,11,.7)}
+#gatel{position:absolute;left:0;right:0;top:-34px;text-align:center;font-weight:800;color:var(--am);font-size:18px}
+#final{left:40px;top:592px;width:720px;text-align:center;font-size:40px;font-weight:900;color:var(--em);letter-spacing:1px}
+</style></head><body>
+<div id="head" class="o" style="opacity:1"><h1 id="h1"></h1><p class="sub" id="sub"></p></div>
+
+<div id="left" class="o">
+  <div id="imgbox"><div id="wrap"><canvas id="cv" width="1280" height="768"></canvas></div>
+    <div id="gate" class="o"><div id="gatel">KOMPRESI H.264 / 480p</div></div>
+    <div id="slider" class="o"><div id="knob">⟷</div></div>
+    <div class="tag o" id="tA" style="left:10px">SEBELUM QIM</div>
+    <div class="tag o" id="tB" style="right:10px">SESUDAH QIM</div>
+  </div>
+</div>
+
+<div id="blk" class="o">
+  <div id="sw"></div><div id="swl"></div>
+  <div id="ruler"><div class="ln"></div>
+    <div class="tk" style="left:16.67%"><b style="background:var(--cy)"></b><span>112</span><em class="cy">Bit 0</em></div>
+    <div class="tk" style="left:33.33%"><b style="background:var(--am)"></b><span>119</span><em class="am">Bit 1</em></div>
+    <div class="tk" style="left:50%"><b style="background:var(--cy)"></b><span>126</span><em class="cy">Bit 0</em></div>
+    <div class="tk" style="left:66.67%"><b style="background:var(--am)"></b><span>133</span><em class="am">Bit 1</em></div>
+    <div class="tk" style="left:83.33%"><b style="background:var(--cy)"></b><span>140</span><em class="cy">Bit 0</em></div>
+    <div id="pin"><span id="pinl">m = 130</span><b></b></div>
+  </div>
+</div>
+
+<div id="toggle" class="o"><div id="sw2"><i></i></div><span>Tampilkan Grid &amp; Angka Luma</span></div>
+<div id="cursor" class="o">👆</div>
+<div id="right" class="o"></div>
+<div id="final" class="o"></div>
+
+<script>
+// ---------------------------------------------------------------- data gambar & QIM (dihitung sungguhan)
+const W=1280,H=768,BS=32,GW=40,GH=24,DELTA=14,BLK=412;
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d',{willReadFrequently:true});
+let seed=11;const rnd=()=>((seed=seed*16807%2147483647)/2147483647);
+function drawNews(c){
+  const g=c.createLinearGradient(0,0,0,H*.62);g.addColorStop(0,'#6f9fd6');g.addColorStop(1,'#f2d3a6');c.fillStyle=g;c.fillRect(0,0,W,H);
+  c.fillStyle='#fff3c9';c.beginPath();c.arc(980,170,60,0,7);c.fill();
+  for(let x=0;x<W;){const w=60+rnd()*90,h=120+rnd()*230,y=H*.62-h;const v=70+rnd()*60;c.fillStyle=`rgb(${v},${v+10},${v+30})`;c.fillRect(x,y,w,h);
+    c.fillStyle='rgba(255,236,170,.75)';for(let yy=y+14;yy<H*.6;yy+=26)for(let xx=x+10;xx<x+w-14;xx+=22)if(rnd()<.45)c.fillRect(xx,yy,10,14);x+=w+4+rnd()*10}
+  const wg=c.createLinearGradient(0,H*.6,0,H);wg.addColorStop(0,'#4f7f99');wg.addColorStop(1,'#1d3b52');c.fillStyle=wg;c.fillRect(0,H*.6,W,H*.4);
+  c.strokeStyle='rgba(220,235,245,.35)';c.lineWidth=3;for(let i=0;i<26;i++){const y=H*.63+rnd()*H*.3,x=rnd()*W;c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(x+40,y-8,x+90,y);c.stroke()}
+  c.fillStyle='#e8731f';c.beginPath();c.moveTo(380,560);c.lineTo(620,560);c.lineTo(590,600);c.lineTo(410,600);c.fill();
+  c.fillStyle='#f4f4f4';c.fillRect(450,520,90,40);c.fillStyle='#2b2b2b';c.fillRect(470,500,14,20);c.fillRect(505,505,14,15);
+  c.fillStyle='rgba(15,23,42,.92)';c.fillRect(0,650,W,80);c.fillStyle='#d6233c';c.fillRect(0,650,150,80);
+  c.fillStyle='#fff';c.font='bold 40px system-ui';c.fillText('LIVE',28,704);c.font='bold 34px system-ui';c.fillText('KABAR NUSANTARA — Banjir mulai surut di Kota Contoh',180,702);
+  c.fillStyle='rgba(15,23,42,.8)';c.fillRect(1120,30,130,56);c.fillStyle='#fff';c.font='bold 30px system-ui';c.fillText('KN 24',1138,69);
+}
+const wv=new Float32Array(BS);for(let i=0;i<BS;i++)wv[i]=Math.sin(Math.PI*(i+.5)/BS)**2;
+let s1=0,s2=0;for(let i=0;i<BS;i++){s1+=wv[i];s2+=wv[i]*wv[i]}const NORM=s1*s1,GAIN=(s2*s2)/NORM;
+function means(d){const m=new Float32Array(GW*GH);for(let by=0;by<GH;by++)for(let bx=0;bx<GW;bx++){let a=0;
+  for(let y=0;y<BS;y++){const wy=wv[y],row=((by*BS+y)*W+bx*BS)*4;for(let x=0;x<BS;x++){const k=row+x*4;a+=(.299*d[k]+.587*d[k+1]+.114*d[k+2])*wy*wv[x]}}m[by*GW+bx]=a/NORM}return m}
+function addBlock(d,b,fn){const bx=b%GW,by=Math.floor(b/GW);for(let y=0;y<BS;y++)for(let x=0;x<BS;x++){const k=((by*BS+y)*W+bx*BS+x)*4,v=fn(x,y);for(let c=0;c<3;c++)d[k+c]=Math.max(0,Math.min(255,Math.round(d[k+c]+v)))}}
+drawNews(ctx);
+const imgO=ctx.getImageData(0,0,W,H);let mO=means(imgO.data);
+addBlock(imgO.data,BLK,()=>130-mO[BLK]);mO=means(imgO.data);   // blok sampel #412 diset m = 130
+const bits=new Uint8Array(GW*GH).map(()=>rnd()<.5?1:0);bits[BLK]=1;
+const imgS=new ImageData(new Uint8ClampedArray(imgO.data),W,H);
+for(let b=0;b<GW*GH;b++){const off=bits[b]*DELTA/2;let t=Math.round((mO[b]-off)/DELTA)*DELTA+off;if(t>255)t-=DELTA;if(t<0)t+=DELTA;
+  const amp=(t-mO[b])/GAIN;addBlock(imgS.data,b,(x,y)=>amp*wv[x]*wv[y])}
+const mS=means(imgS.data);
+let se=0;for(let i=0;i<imgO.data.length;i+=4)for(let c=0;c<3;c++){const e=imgO.data[i+c]-imgS.data[i+c];se+=e*e}
+const PSNR=10*Math.log10(255*255/(se/(W*H*3)));
+let imgC=null,mC=null,ACC=0;window.ready=false;
+{ // kompresi nyata: downscale ke 480p-setara + JPEG kualitas 0.5, lalu upscale lagi
+  const sc=document.createElement('canvas');sc.width=W;sc.height=H;sc.getContext('2d').putImageData(imgS,0,0);
+  const sm=document.createElement('canvas');sm.width=800;sm.height=480;sm.getContext('2d').drawImage(sc,0,0,800,480);
+  const im=new Image();im.onload=()=>{const bc=document.createElement('canvas');bc.width=W;bc.height=H;const bx=bc.getContext('2d');bx.drawImage(im,0,0,W,H);
+    imgC=bx.getImageData(0,0,W,H);mC=means(imgC.data);let ok=0;for(let b=0;b<GW*GH;b++)ok+=((Math.cos(2*Math.PI*mC[b]/DELTA)<0)?1:0)===bits[b];ACC=ok/(GW*GH);window.ready=true;seek(window._t||0)};
+  im.src=sm.toDataURL('image/jpeg',.5);
+}
+// ---------------------------------------------------------------- gambar kanvas per frame
+function paint(o){
+  ctx.putImageData(o.base||imgO,0,0);
+  if(o.over!=null){const x0=Math.round(o.over*W);if(x0>0)ctx.putImageData(o.overImg,0,0,0,0,x0,H)}        // kiri = overImg
+  if(o.right!=null){const x0=Math.round(o.right*W);ctx.putImageData(o.rightImg,0,0,x0,0,W-x0,H)}             // kanan = rightImg
+  if(o.gray){ctx.globalCompositeOperation='saturation';ctx.globalAlpha=o.gray;ctx.fillStyle='hsl(0,0%,50%)';ctx.fillRect(0,0,W,H);
+    ctx.globalCompositeOperation='source-over';ctx.fillStyle='rgba(15,23,42,.45)';ctx.fillRect(0,0,W,H);ctx.globalAlpha=1}
+  if(o.grid){ctx.globalAlpha=o.grid;ctx.strokeStyle='rgba(226,232,240,.55)';ctx.lineWidth=1;ctx.beginPath();
+    for(let x=0;x<=W;x+=BS){ctx.moveTo(x+.5,0);ctx.lineTo(x+.5,H)}for(let y=0;y<=H;y+=BS){ctx.moveTo(0,y+.5);ctx.lineTo(W,y+.5)}ctx.stroke();ctx.globalAlpha=1}
+  if(o.nums){ctx.globalAlpha=o.nums;ctx.font='bold 12px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';
+    for(let b=0;b<GW*GH;b++){const cx=(b%GW)*BS+BS/2,cy=Math.floor(b/GW)*BS+BS/2;const arr=o.numsFn(cx/W);ctx.fillStyle=arr===mO?'#E2E8F0':'#7DD3FC';ctx.fillText(Math.round(arr[b]),cx,cy)}ctx.globalAlpha=1}
+  if(o.bits){ctx.globalAlpha=o.bits;ctx.font='bold 18px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';
+    for(let b=0;b<GW*GH;b++){const v=Math.cos(2*Math.PI*mC[b]/DELTA)<0?1:0;ctx.fillStyle=v?'#F59E0B':'#38BDF8';ctx.fillText(v,(b%GW)*BS+BS/2,Math.floor(b/GW)*BS+BS/2)}ctx.globalAlpha=1}
+  if(o.sweep!=null&&o.sweep>0&&o.sweep<1){const x=o.sweep*W;const g=ctx.createLinearGradient(x-80,0,x+10,0);g.addColorStop(0,'rgba(56,189,248,0)');g.addColorStop(1,'rgba(56,189,248,.8)');ctx.fillStyle=g;ctx.fillRect(x-80,0,90,H)}
+  if(o.hl){ctx.globalAlpha=o.hl;ctx.strokeStyle='#38BDF8';ctx.lineWidth=4;ctx.shadowColor='#38BDF8';ctx.shadowBlur=18;
+    ctx.strokeRect((BLK%GW)*BS-1,Math.floor(BLK/GW)*BS-1,BS+2,BS+2);ctx.shadowBlur=0;ctx.globalAlpha=1}
+}
+// ---------------------------------------------------------------- timeline
+const $=id=>document.getElementById(id);
+const E=x=>x<=0?0:x>=1?1:(1-Math.cos(Math.PI*x))/2,P=(t,a,d=.6)=>E((t-a)/d),L=(a,b,k)=>a+(b-a)*k;
+function op(el,o,dy=16){el.style.opacity=o;el.style.transform=dy?`translateY(${(1-o)*dy}px)`:''}
+const ZX=((BLK%GW)+.5)*18,ZY=(Math.floor(BLK/GW)+.5)*18;
+function setZoom(s){const k=(s-1)/2.2;$('wrap').style.transform=`translate(${L(0,360-ZX*s,k)}px,${L(0,216-ZY*s,k)}px) scale(${s})`}
+const right=$('right');
+function eqs(list,t){right.innerHTML=list.map(e=>`<div class="${e.c||'eq'}" style="opacity:${P(t,e.a)};transform:translateY(${(1-P(t,e.a))*14}px)">${e.h}</div>`).join('');op(right,1,0)}
+const D=[15,17,18,20,25],T0=[0,15,32,50,70],TOTAL=95;
+const pct=v=>((v-105)/42*100)+'%',lum=v=>`rgb(${v},${v},${v})`;
+function seek(T){window._t=T;if(!window.ready)return;
+  let s=0;while(s<4&&T>=T0[s+1])s++;const t=T-T0[s];
+  ['left','blk','toggle','cursor','final','gate','slider','tA','tB'].forEach(i=>$(i).style.opacity=0);right.style.opacity=0;
+  const fx=(s)=>Math.round(s);
+  if(s===0){$('h1').innerHTML='BAGAIMANA QIM <span class="cy">MENGUBAH GAMBAR?</span>';$('sub').textContent='Membagi frame menjadi 40 × 24 = 960 blok luma';
+    op($('head'),P(t,.2));op($('left'),P(t,.8,1));setZoom(L(1,3.2,P(t,8.5,2)));
+    paint({gray:.75*P(t,5,1.5),grid:P(t,2.5,1.5),nums:P(t,6,1),numsFn:()=>mO,hl:P(t,10,.5)});
+    eqs([{h:'<span class="lbl">Frame berita</span>1280 × 768 px',a:1},{h:'<span class="lbl">Grid relatif</span>40 kolom × 24 baris = <b class="cy">960 blok</b>',a:2.8},
+      {h:'<span class="lbl">Tiap blok</span>m = rata-rata luma berbobot (jendela Hann)',a:6},{c:'eq res',h:`<span class="lbl">Blok sampel</span>Blok #412 · m = ${fx(mO[BLK])}`,a:10.8}],t)}
+  if(s===1||s===2){const b=s===1?0:1;
+    $('h1').innerHTML=`1. PENYISIPAN — JIKA BIT PESAN <span class="${b?'am':'cy'}">b = ${b}</span>`;$('sub').textContent='Blok #412 · m = 130 · Δ = 14';
+    op($('blk'),P(t,.3));
+    const tgt=b?133:126,mv=P(t,b?11.5:10.5,1.4),reset=b?P(t,.2,.6):1,v=Math.round(L(130,tgt,mv));
+    $('pin').style.left=pct(L(130,tgt,mv));$('pinl').textContent='m = '+v;$('sw').style.background=lum(v);
+    $('swl').innerHTML=mv>.99?`Blok #412: 130 → ${tgt} <span class="${b?'am':'cy'}">(Δm = ${b?'+3':'−4'})</span>`:'Blok #412 · m = '+v;
+    eqs(b===0?[
+      {h:'<span class="lbl">Rumus utama</span>m′ = Δ · round((m − b·Δ/2) / Δ) + b·Δ/2',a:.8},
+      {h:'<span class="lbl">Substitusi m = 130, Δ = 14, b = 0</span>m′ = 14 · round((130 − 0) / 14) + 0',a:3.5},
+      {h:'<span class="lbl">Pembagian &amp; pembulatan</span>m′ = 14 · round(9,285) → 14 · 9',a:6.5},
+      {c:'eq res',h:'m′ = <span class="cy">126</span> &nbsp;(Δm = −4)',a:9.5}]:[
+      {h:'<span class="lbl">Substitusi m = 130, Δ = 14, b = 1</span>m′ = 14 · round((130 − 1·14/2) / 14) + 1·14/2',a:1.5},
+      {h:'<span class="lbl">Hitung pergeseran (14/2 = 7)</span>m′ = 14 · round((130 − 7) / 14) + 7<br>&nbsp;&nbsp;&nbsp;= 14 · round(8,785) + 7',a:4.5},
+      {h:'<span class="lbl">Pembulatan &amp; penjumlahan</span>m′ = 14 · 9 + 7 = 126 + 7',a:7.5},
+      {c:'eq res',h:'m′ = <span class="am">133</span> &nbsp;(Δm = +3)',a:10.5},
+      {h:'<span class="lbl">Diterapkan ke piksel</span>+3 ditambahkan merata ke R, G, B → warna tetap natural',a:13.5}],t)}
+  if(s===3){$('h1').innerHTML='2. HASIL AKHIR PADA <span class="cy">GAMBAR PENUH (960 BLOK)</span>';
+    $('sub').textContent=`Kualitas visual terjaga (PSNR ${PSNR.toFixed(1)} dB) • Perubahan ≤ 7 tingkat`;
+    op($('left'),1,0);setZoom(L(3.2,1,P(t,.5,2)));
+    const sw=L(0,1,P(t,3,4)),hide=P(t,7.5,1),slid=t>=9;
+    // slider: digeser otomatis kiri-kanan (simulasi interaksi pengguna)
+    const sx=t<10?.5:t<12.5?L(.5,.18,P(t,10,2.5)):t<15.5?L(.18,.85,P(t,12.5,3)):L(.85,.5,P(t,15.5,2.5));
+    const tog=P(t,14,.3)*(1-P(t,19,.3));
+    if(!slid)paint({base:imgO,over:sw,overImg:imgS,gray:.75*(1-hide),grid:1-hide,nums:1-hide,hl:1-P(t,2.5,.5),sweep:t<7.2?sw:null,
+      numsFn:x=>x<sw?mS:mO});
+    else paint({base:imgO,right:sx,rightImg:imgS,grid:tog,gray:.75*tog,nums:tog,numsFn:x=>x<sx?mO:mS});
+    if(slid){op($('slider'),P(t,9,.5),0);$('slider').style.left=(sx*720)+'px';op($('tA'),P(t,9.3),0);op($('tB'),P(t,9.3),0);
+      op($('toggle'),P(t,9.5),0);$('sw2').style.background=tog>.5?'#38BDF8':'#334155';$('sw2').firstChild.style.left=(3+24*tog)+'px';
+      const cx=t<13.5?40+sx*720:L(40+sx*720,64,P(t,13.2,.6)),cy=t<13.5?140+216+14:L(370,598,P(t,13.2,.6));
+      op($('cursor'),P(t,9.6,.3)*(1-P(t,18.5,.4)),0);$('cursor').style.left=cx+'px';$('cursor').style.top=cy+'px'}
+    const ex=[BLK,301,655,880].map(b=>`${Math.round(mO[b])} → <b class="${bits[b]?'am':'cy'}">${Math.round(mS[b])}</b> <span style="color:var(--mut)">(bit ${bits[b]})</span>`);
+    eqs([{h:'<span class="lbl">Gelombang penyisipan: tiap blok ke kisi bit-nya</span>'+ex.join('<br>'),a:3.4},
+      {h:`<span class="badge inf">PSNR: ${PSNR.toFixed(1)} dB</span><span class="badge ok">Perbedaan visual: tak kasat mata</span>`,c:'',a:9.5},
+      {h:'<span class="lbl">Toggle</span>Grid &amp; angka luma: kiri = asli, kanan = sesudah QIM',a:14.2}],t)}
+  if(s===4){$('h1').innerHTML='3. UJI TAHAN KOMPRESI &amp; <span class="em">EKSTRAKSI KEMBALI</span>';$('sub').textContent='b̂ = 1 jika cos(2π·m / Δ) < 0, selain itu 0';
+    op($('left'),1,0);const shrink=P(t,.8,1.4)*(1-P(t,3,1.2)),comp=t>=3;
+    op($('gate'),P(t,.5)*(1-P(t,4.5)),0);
+    const z=L(1,3.2,P(t,5,2))*(1-P(t,12,1.5))+1*P(t,12,1.5);
+    if(shrink>0){$('wrap').style.transform=`translate(${L(0,-120,shrink)+L(0,300,P(t,1.2,1.6))*(1-P(t,3,1.2))}px,${L(0,120,shrink)}px) scale(${L(1,.42,shrink)})`}else setZoom(z);
+    paint({base:comp?imgC:imgS,hl:P(t,6.5,.5)*(1-P(t,12,.5)),grid:P(t,12.5,.8),gray:.75*P(t,12.5,.8),bits:P(t,13.2,1.2)});
+    const m=mC[BLK],c=Math.cos(2*Math.PI*m/DELTA),bh=c<0?1:0;
+    eqs([{h:'<span class="lbl">Video dikirim lewat WhatsApp</span>downscale 480p + JPEG/H.264 → nilai bergeser sedikit',a:.6},
+      {h:`<span class="lbl">Blok #412 setelah kompresi</span>m<sub>terima</sub> = <b>${m.toFixed(1)}</b> (sebelumnya 133)`,a:7},
+      {h:`<span class="lbl">Substitusi</span>cos(2π · ${m.toFixed(1)} / 14) = <b>${c.toFixed(3)}</b>`,a:8.5},
+      {c:'eq res',h:`${c.toFixed(3)} ${c<0?'<':'≥'} 0 → b̂ = <span class="${bh?'em':'ro'}">${bh}</span> ${bh===1?'✓':'✗'}`,a:10.5},
+      {h:`<span class="lbl">960 blok serentak (1 frame)</span><b class="em">${(ACC*100).toFixed(1)}%</b> bit benar → voting ±30 frame + Reed-Solomon + CRC32`,a:14.5}],t);
+    const txt='ASLI — TERVERIFIKASI',n=Math.floor(L(0,txt.length,P(t,17,3.5)));op($('final'),P(t,16.8,.4),0);$('final').textContent=txt.slice(0,n)+(n<txt.length&&n>0?'▌':'')}
+}
+window.seek=seek;seek(0);
+</script></body></html>

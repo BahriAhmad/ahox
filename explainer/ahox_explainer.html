@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AHOX — Anti Hoax · Explainer</title>
+<style>
+:root{--bg:#0F172A;--bg2:#1E293B;--line:#334155;--txt:#E2E8F0;--mut:#94A3B8;--cy:#38BDF8;--em:#10B981;--am:#F59E0B;--ro:#F43F5E}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);color:var(--txt);font-family:system-ui,"Segoe UI",Roboto,Arial,sans-serif;overflow:hidden}
+#stage{position:absolute;inset:0 0 72px 0}
+.scene{position:absolute;inset:0;padding:4vh 5vw;display:flex;flex-direction:column;opacity:0;transform:scale(.97);transition:opacity .7s ease,transform .7s ease;pointer-events:none}
+.scene.on{opacity:1;transform:none;pointer-events:auto}
+h1{font-size:clamp(28px,4.2vw,64px);font-weight:800;letter-spacing:-.5px;line-height:1.1}
+.sub{font-size:clamp(18px,2vw,30px);color:var(--mut);margin-top:10px}
+.cy{color:var(--cy)}.em{color:var(--em)}.am{color:var(--am)}.ro{color:var(--ro)}
+.body{flex:1;display:flex;gap:3vw;align-items:center;justify-content:center;margin-top:3vh;position:relative}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:22px}
+.big{font-size:clamp(20px,2.2vw,34px);font-weight:700}
+.mono{font-family:ui-monospace,"JetBrains Mono",Consolas,monospace}
+.close{position:absolute;left:0;right:0;bottom:2vh;text-align:center;font-size:clamp(20px,2.4vw,36px);font-weight:700}
+/* animasi dasar: aktif ulang tiap adegan dibuka */
+.a{opacity:0}
+.on .a{animation:in .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0s)}
+.on .a.x{animation:in .7s cubic-bezier(.2,.8,.2,1) var(--d,0s) both,out .5s ease var(--o,99s) forwards}
+@keyframes in{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes out{to{opacity:0;transform:scale(.9)}}
+@keyframes pop{0%{opacity:0;transform:scale(.3)}70%{transform:scale(1.15)}100%{opacity:1;transform:scale(1)}}
+.on .pop{animation:pop .6s ease var(--d,0s) both}
+.paused *,.paused *::before,.paused *::after{animation-play-state:paused!important}
+.badge{display:inline-flex;align-items:center;gap:10px;padding:10px 18px;border-radius:999px;font-weight:800;font-size:clamp(18px,1.8vw,28px)}
+.ok{background:rgba(16,185,129,.15);color:var(--em);border:2px solid var(--em)}
+.bad{background:rgba(244,63,94,.15);color:var(--ro);border:2px solid var(--ro)}
+.warn{background:rgba(245,158,11,.15);color:var(--am);border:2px solid var(--am)}
+
+/* ADEGAN 1 */
+.phone{width:min(340px,28vw);height:min(560px,58vh);background:#0B1220;border:3px solid var(--line);border-radius:34px;padding:18px 14px;display:flex;flex-direction:column;gap:10px;overflow:hidden}
+.phone .hdr{font-weight:700;color:var(--mut);font-size:16px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.bub{background:#132036;border-radius:14px;padding:10px;font-size:15px;max-width:92%}
+.vid{position:relative;height:120px;border-radius:10px;background:linear-gradient(135deg,#1d4ed8,#0e7490 60%,#065f46);overflow:hidden}
+.lt{position:absolute;left:0;right:0;bottom:0;padding:6px 8px;font-size:13px;font-weight:800;background:rgba(15,23,42,.85)}
+.lt.fake{color:var(--ro)}
+.on .lt.real{animation:out .4s ease 4.6s forwards}
+.on .lt.fake{opacity:0;animation:in .4s ease 4.8s both}
+.cut{position:absolute;top:44%;left:-20%;font-size:34px}
+.on .cut{animation:cut 1.6s ease-in-out 2.4s both}
+@keyframes cut{0%{left:-15%;opacity:1}100%{left:105%;opacity:1}}
+.seam{position:absolute;top:0;bottom:0;left:50%;width:3px;background:var(--am);opacity:0}
+.on .seam{animation:in .3s ease 3.6s both}
+.fw{color:var(--mut);font-size:13px;font-style:italic}
+.gateWrap{position:relative;width:min(640px,48vw);height:min(360px,40vh)}
+.gate{position:absolute;left:50%;top:5%;bottom:5%;width:14px;margin-left:-7px;background:linear-gradient(var(--am),var(--ro));border-radius:8px;box-shadow:0 0 40px rgba(245,158,11,.6)}
+.gateLbl{position:absolute;left:50%;top:-6%;transform:translateX(-50%);white-space:nowrap;font-weight:800;color:var(--am);font-size:clamp(14px,1.4vw,22px)}
+.mov{position:absolute;left:50%;top:50%;width:180px;height:110px;margin:-55px 0 0 -90px;border-radius:10px;background:linear-gradient(135deg,#1d4ed8,#0e7490 60%,#065f46);opacity:0}
+.on .mov{animation:pass 3.2s ease-in-out 8.4s both}
+@keyframes pass{0%{opacity:1;transform:translateX(-230px) scale(1)}45%{transform:translateX(-20px) scale(1);filter:none}100%{opacity:1;transform:translateX(230px) scale(.45);filter:blur(1.5px)}}
+.tag{position:absolute;left:50%;padding:6px 12px;border-radius:8px;font-size:14px;font-weight:700;background:var(--bg2);border:1px solid var(--cy);color:var(--cy);opacity:0;white-space:nowrap}
+.on .tag{animation:tagp 3.2s ease-in-out 8.4s both}
+@keyframes tagp{0%{opacity:1;transform:translateX(-300px)}42%{opacity:1;transform:translateX(-90px)}60%{opacity:0;transform:translate(calc(-90px + var(--x)),var(--y)) rotate(var(--r)) scale(.2)}100%{opacity:0}}
+
+/* ADEGAN 2 */
+.zoom{width:min(460px,34vw);aspect-ratio:16/10;border-radius:14px;overflow:hidden;position:relative;background:linear-gradient(135deg,#1d4ed8,#0e7490 60%,#065f46)}
+.pix{position:absolute;inset:0;display:grid;grid-template-columns:repeat(16,1fr);opacity:0}
+.on .pix{animation:in .8s ease 1.2s both}
+.pix i{border:1px solid rgba(15,23,42,.35)}
+.on .zoom{animation:zm 2s ease .2s both}
+@keyframes zm{from{transform:scale(.6)}to{transform:scale(1)}}
+.dot{position:absolute;width:10px;height:10px;margin:-5px;border-radius:50%;background:var(--cy);box-shadow:0 0 14px var(--cy);opacity:0}
+.on .dot{animation:glow 2.4s ease-in-out var(--d) infinite}
+@keyframes glow{0%,100%{opacity:.15}50%{opacity:.9}}
+.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:2vw;width:100%}
+.flow .card{min-height:30vh;display:flex;flex-direction:column;gap:12px}
+.flow h3{font-size:clamp(18px,1.7vw,26px);color:var(--cy)}
+.flow p{font-size:clamp(15px,1.3vw,20px);color:var(--txt);line-height:1.4}
+.btnBig{align-self:center;margin-top:auto;background:var(--cy);color:#0F172A;font-weight:900;font-size:clamp(18px,1.8vw,28px);padding:14px 26px;border-radius:14px}
+.sealDots{display:flex;gap:6px;margin-top:auto;align-self:center}
+.sealDots b{width:12px;height:12px;border-radius:50%;background:var(--cy);box-shadow:0 0 10px var(--cy)}
+.miniGate{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--am),var(--ro))}
+.ill{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:auto}
+.vidg{position:relative;width:min(130px,9vw);aspect-ratio:16/10;border-radius:8px;background:linear-gradient(135deg,#1d4ed8,#0e7490 60%,#065f46)}
+.vidg.sm{width:min(64px,4.5vw)}
+.sd{position:absolute;left:0;right:0;bottom:12%;display:flex;justify-content:center;gap:5px}
+.sd b{width:7px;height:7px;border-radius:50%;background:var(--cy);box-shadow:0 0 8px var(--cy)}
+.vidg.sm .sd b{width:5px;height:5px}
+.cam{font-size:clamp(28px,2.6vw,44px)}
+.arr{color:var(--mut);font-size:24px}
+.reg{border:2px solid var(--cy);border-radius:10px;padding:8px 10px;font-weight:700;font-size:clamp(13px,1.1vw,17px);text-align:center;color:var(--cy)}
+.reg small{color:var(--mut);font-weight:500}
+.gateV{width:8px;height:min(110px,11vh);border-radius:4px;background:linear-gradient(var(--am),var(--ro));box-shadow:0 0 18px rgba(245,158,11,.6)}
+.mphone{align-self:center;margin-top:auto;width:min(190px,13vw);height:min(230px,24vh);border:3px solid var(--line);border-radius:24px;background:#0B1220;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.mphone .btnBig{margin:0;font-size:clamp(14px,1.3vw,20px);padding:10px 16px}
+.two{display:flex;gap:3vw;align-items:center;justify-content:center;width:100%;flex-wrap:wrap}
+
+/* ADEGAN 3 */
+.half{flex:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;position:relative;overflow:hidden}
+.half .ttl{font-size:clamp(20px,2vw,32px);font-weight:800}
+.bin{font-size:clamp(34px,4.2vw,72px);font-weight:800;letter-spacing:4px;position:relative}
+.lastbit{position:relative;display:inline-block;color:var(--cy)}
+.lastbit .v0,.lastbit .v1,.lastbit .vq{display:inline-block}
+.lastbit .v1,.lastbit .vq{position:absolute;left:0;opacity:0}
+.on .lastbit .v0{animation:out .3s ease 2s forwards}
+.on .lastbit .v1{animation:in .3s ease 2.1s both,out .2s ease 6.4s forwards}
+.on .lastbit .vq{color:var(--ro);animation:jit .15s steps(2) 6.5s 12,in .2s ease 6.5s both}
+@keyframes jit{50%{transform:translate(3px,-3px)}}
+.wave{position:absolute;top:0;bottom:0;width:40%;left:-45%;background:linear-gradient(90deg,transparent,rgba(245,158,11,.35),transparent);opacity:0}
+.on .wave{animation:wv 2.2s ease-in-out 4.4s both}
+@keyframes wv{0%{left:-45%;opacity:1}100%{left:105%;opacity:1}}
+.blocks{display:grid;grid-template-columns:repeat(4,70px);gap:6px}
+.blocks i{height:70px;border-radius:6px}
+.vs{width:2px;background:var(--line);align-self:stretch}
+
+/* ADEGAN 4 */
+.ruler{position:relative;width:min(1100px,86vw);height:200px}
+.ruler .ln{position:absolute;left:0;right:0;top:100px;height:4px;background:var(--line);border-radius:2px}
+.tk{position:absolute;top:100px;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center}
+.tk b{width:26px;height:26px;border-radius:50%;margin-top:2px}
+.tk span{position:absolute;top:30px;font-size:clamp(18px,1.8vw,28px);font-weight:800}
+.tk em{position:absolute;top:66px;font-style:normal;font-size:clamp(14px,1.3vw,20px);font-weight:700;white-space:nowrap}
+.pt{position:absolute;top:30px;left:59.52%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;opacity:0}
+.pt b{width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 0 18px #fff}
+.pt span{font-weight:800;font-size:clamp(16px,1.6vw,24px);white-space:nowrap;margin-bottom:6px}
+.on .pt{animation:dot 9s ease-in-out 2.6s both}
+@keyframes dot{0%{opacity:0;left:59.52%}8%{opacity:1;left:59.52%}22%,40%{left:50%}52%{left:59.52%}66%,100%{opacity:1;left:66.67%}}
+.mv{position:absolute;top:-10px;font-weight:800;font-size:clamp(18px,1.8vw,28px);opacity:0}
+.on .mv0{animation:in .3s ease 4.6s both,out .3s ease 6.2s forwards}
+.on .mv1{animation:in .3s ease 8.6s both}
+.formula{margin-top:10px;font-size:clamp(16px,1.5vw,24px);color:var(--mut)}
+.sw{display:flex;gap:28px;align-items:flex-end}
+.sw div{text-align:center;font-size:clamp(15px,1.4vw,22px);font-weight:700}
+.sw i{display:block;width:min(190px,15vw);height:min(150px,16vh);border-radius:12px;margin-bottom:10px}
+
+/* ADEGAN 5 */
+.vframe{position:relative;width:min(560px,42vw);aspect-ratio:16/9.6;border-radius:8px;transform-origin:left center;background:linear-gradient(135deg,#1d4ed8,#0e7490 60%,#065f46)}
+.vframe::after{content:"";position:absolute;inset:0;border-radius:8px;background-image:linear-gradient(rgba(226,232,240,.35) 1px,transparent 1px),linear-gradient(90deg,rgba(226,232,240,.35) 1px,transparent 1px);background-size:calc(100%/40) calc(100%/24)}
+.on .vframe{animation:ds 2.4s ease-in-out 2.4s both}
+@keyframes ds{to{transform:scale(.444)}}
+.reslbl{font-size:clamp(20px,2vw,32px);font-weight:800}
+.on .rA{animation:out .4s ease 3.2s forwards}
+.rB{opacity:0}
+.on .rB{animation:in .4s ease 3.6s both}
+.hann{width:min(250px,19vw);aspect-ratio:1;border:2px solid var(--cy);border-radius:10px;background:radial-gradient(circle,rgba(56,189,248,1) 0%,rgba(56,189,248,.55) 30%,rgba(56,189,248,.12) 55%,transparent 70%),#0B1220;position:relative}
+.hann span{position:absolute;font-weight:800;font-size:clamp(14px,1.3vw,20px)}
+.tgt{position:absolute;width:calc(100%/40*1.6);aspect-ratio:1;border-radius:4px;background:var(--am);box-shadow:0 0 16px var(--am);opacity:0}
+.chip{position:absolute;left:46%;top:42%;font-weight:900;color:#0F172A;background:var(--am);border-radius:8px;padding:2px 10px;font-size:22px;opacity:0}
+.on .chip{animation:fly 1.6s cubic-bezier(.3,.7,.3,1) var(--d) both}
+@keyframes fly{0%{opacity:1;transform:none}100%{opacity:0;transform:translate(var(--tx),var(--ty)) scale(.5)}}
+.on .tgt{animation:in .2s ease calc(var(--d) + 1.4s) both}
+
+/* ADEGAN 6 */
+.doc{width:min(400px,30vw);font-size:clamp(15px,1.35vw,21px);line-height:1.7}
+.doc .row{display:flex;justify-content:space-between;border-bottom:1px dashed var(--line)}
+.stamp{display:inline-block;margin-top:14px;padding:6px 14px;border:3px solid var(--cy);color:var(--cy);border-radius:10px;font-weight:900;transform:rotate(-6deg)}
+.key{font-size:clamp(15px,1.3vw,20px);font-weight:700}
+.hg{display:grid;grid-template-columns:repeat(8,1fr);gap:2px;width:min(150px,11vw);aspect-ratio:1}
+.hg i{border-radius:2px;background:#1e293b}
+.hg i.on1{background:var(--txt)}
+.hg i.diff{outline:2px solid var(--ro);outline-offset:-2px}
+.hrow{display:flex;gap:18px;align-items:center}
+.hcol .badge{font-size:clamp(13px,1.1vw,18px);white-space:nowrap;padding:7px 12px}
+.hcol{text-align:center;font-size:clamp(13px,1.2vw,18px);font-weight:700;display:flex;flex-direction:column;gap:6px;align-items:center}
+
+/* ADEGAN 7 */
+.tl{width:min(1000px,80vw)}
+.tlrow{display:grid;grid-template-columns:minmax(220px,22vw) 1fr;gap:20px;align-items:center;margin:2.4vh 0}
+.bar{position:relative;height:34px;border-radius:8px;overflow:hidden;background:var(--bg2)}
+.fill{position:absolute;top:0;bottom:0;left:0;width:0}
+.on .fill{animation:grow 1.6s ease var(--d) forwards}
+@keyframes grow{to{width:var(--w)}}
+.ticks{display:flex;justify-content:space-between;color:var(--mut);font-size:14px;margin-top:4px}
+.note{font-size:clamp(14px,1.3vw,20px);color:var(--mut);margin-top:6px}
+.outro{position:absolute;inset:0;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;opacity:0;pointer-events:none}
+.on .outro{animation:in 1s ease 10.4s both}
+.logo{font-size:clamp(56px,8vw,140px);font-weight:900;letter-spacing:-2px}
+.logo span{color:var(--cy)}
+.slogan{font-size:clamp(20px,2.4vw,38px);color:var(--txt)}
+
+/* kontrol */
+#ctl{position:absolute;left:0;right:0;bottom:0;height:72px;background:#0B1220;border-top:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:0 20px}
+#ctl button{background:var(--bg2);color:var(--txt);border:1px solid var(--line);border-radius:10px;height:44px;min-width:48px;font-size:18px;cursor:pointer;padding:0 12px}
+#ctl button:hover,#ctl button:focus-visible{border-color:var(--cy);outline:none}
+#play{background:var(--cy)!important;color:#0F172A!important;font-weight:900;min-width:110px!important}
+#dots{display:flex;gap:6px;flex:1;overflow:auto}
+#dots button{font-size:14px;min-width:auto;white-space:nowrap}
+#dots button.cur{border-color:var(--cy);color:var(--cy)}
+#prog{position:absolute;left:0;top:-3px;height:3px;background:var(--cy);width:0}
+#time{color:var(--mut);font-variant-numeric:tabular-nums;font-size:16px;min-width:96px;text-align:right}
+@media (prefers-reduced-motion:reduce){.scene{transition:none}}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- 1 MASALAH -->
+<section class="scene" data-t="15" data-n="Masalah">
+  <h1 class="a">KENAPA VIDEO HOAKS <span class="ro">SULIT DIDETEKSI?</span></h1>
+  <p class="sub a" style="--d:.4s">Potong. Sambung. Ganti Judul. Teruskan.</p>
+  <div class="body">
+    <div class="phone a" style="--d:.8s">
+      <div class="hdr">👨‍👩‍👧 Grup Keluarga</div>
+      <div class="bub a" style="--d:1.2s">
+        <div class="vid"><div class="seam"></div><span class="cut">✂️</span>
+          <div class="lt real">BERITA RESMI: Banjir mulai surut</div>
+          <div class="lt fake">DARURAT! Bendungan jebol malam ini</div></div>
+      </div>
+      <div class="bub a" style="--d:5.6s"><span class="fw">↪ Diteruskan berkali-kali</span><br>Sebarkan!! 😱</div>
+      <div class="bub a" style="--d:6.2s"><span class="fw">↪ Diteruskan berkali-kali</span><br>Benar ini??</div>
+      <div class="bub a" style="--d:6.8s"><span class="fw">↪ Diteruskan berkali-kali</span><br>Hati-hati semua 🙏</div>
+    </div>
+    <div class="gateWrap a" style="--d:7.6s">
+      <div class="gateLbl">KOMPRESI WHATSAPP (H.264 / 480p)</div>
+      <div class="gate"></div>
+      <div class="mov"></div>
+      <div class="tag" style="top:8%;--x:60px;--y:-90px;--r:-140deg">Metadata</div>
+      <div class="tag" style="top:46%;--x:90px;--y:40px;--r:120deg">Hash File</div>
+      <div class="tag" style="top:84%;--x:40px;--y:110px;--r:200deg">Watermark Biasa</div>
+    </div>
+  </div>
+  <p class="close a" style="--d:11.8s">Jejak digital hilang. <span class="am">Masyarakat tidak punya cara mudah untuk mengeceknya.</span></p>
+</section>
+
+<!-- 2 SOLUSI -->
+<section class="scene" data-t="15" data-n="Solusi AHOX">
+  <h1 class="a"><span class="cy">AHOX</span> (ANTI HOAX)</h1>
+  <p class="sub a" style="--d:.4s">Menanamkan segel tak terlihat langsung ke dalam piksel video.</p>
+  <div class="body" style="flex-direction:column;gap:3vh">
+    <div class="two">
+      <div class="zoom a x" style="--d:.6s;--o:5.6s"><div class="pix" id="pix"></div><div id="shield"></div></div>
+      <div class="big a x" style="--d:2.6s;--o:5.6s;max-width:34vw">Titik segel menyatu dengan warna gambar,<br><span class="cy">tak terlihat mata — terbaca mesin.</span></div>
+    </div>
+    <div class="flow" style="position:absolute;inset:0;top:2vh">
+      <div class="card a" style="--d:6.2s"><h3>1 · PENERBIT</h3><p>🎥 Kamera berita merekam → sistem <b>menyisipkan segel</b> → unggah <b>kunci publik &amp; manifest</b> ke Registri Publik.</p>
+        <div class="ill"><div class="cam">🎥</div><span class="arr">→</span><div class="vidg"><div class="sd"><b></b><b></b><b></b></div></div><span class="arr">→</span><div class="reg pop" style="--d:7.4s">🗄️ Registri<br><small>kunci + manifest</small></div></div></div>
+      <div class="card a" style="--d:7.6s"><h3>2 · DISTRIBUSI</h3><p>Video melewati <b class="am">KOMPRESI WHATSAPP</b>. Resolusi mengecil, tetapi titik segel <b class="cy">tetap bertahan</b>.</p>
+        <div class="ill"><div class="vidg"><div class="sd"><b></b><b></b><b></b></div></div><div class="gateV"></div><div class="vidg sm a" style="--d:8.6s"><div class="sd"><b></b><b></b><b></b></div></div></div></div>
+      <div class="card a" style="--d:9s"><h3>3 · PENGGUNA</h3><p>Buka web, unggah video dari WhatsApp.</p>
+        <div class="mphone"><div class="btnBig">CEK VIDEO</div><div class="badge ok pop" style="--d:11s">✓ ASLI</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 LSB vs QIM -->
+<section class="scene" data-t="15" data-n="LSB vs QIM">
+  <h1 class="a"><span class="ro">LSB</span> vs <span class="em">QIM</span></h1>
+  <div class="body" style="gap:2vw">
+    <div class="half a" style="--d:.5s">
+      <div class="ttl">LSB <span style="color:var(--mut)">(Metode Lama)</span></div>
+      <div class="bin mono">1011010<span class="lastbit"><span class="v0">0</span><span class="v1">1</span><span class="vq">?</span></span></div>
+      <p class="sub">Bit terakhir = bagian paling rapuh (frekuensi tinggi)</p>
+      <div class="wave"></div>
+      <div class="badge bad pop" style="--d:7.4s">✗ RUSAK</div>
+    </div>
+    <div class="vs"></div>
+    <div class="half a" style="--d:1s">
+      <div class="ttl">QIM <span style="color:var(--mut)">(Metode AHOX)</span></div>
+      <div class="blocks" id="blocks"></div>
+      <p class="sub">Ubah <b>rata-rata kecerahan (luma) blok besar</b></p>
+      <div class="wave" style="animation-delay:8.2s"></div>
+      <div class="badge ok pop" style="--d:11s">✓ TAHAN KOMPRESI</div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 QIM -->
+<section class="scene" data-t="20" data-n="Cara kerja QIM">
+  <h1 class="a">BAGAIMANA DATA DISIMPAN <span class="cy">TANPA TERLIHAT?</span></h1>
+  <div class="formula mono a" style="--d:1s">Δ = 14 · Perubahan ≤ 7 tingkat (tak kasat mata)</div>
+  <div class="body" style="flex-direction:column;gap:6vh">
+    <div class="ruler a" style="--d:.8s">
+      <div class="ln"></div>
+      <div class="tk" style="left:16.67%"><em class="cy">Bit 0</em><b style="background:var(--cy)"></b><span>112</span></div>
+      <div class="tk" style="left:33.33%"><em class="am">Bit 1</em><b style="background:var(--am)"></b><span>119</span></div>
+      <div class="tk" style="left:50%"><em class="cy">Bit 0</em><b style="background:var(--cy)"></b><span>126</span></div>
+      <div class="tk" style="left:66.67%"><em class="am">Bit 1</em><b style="background:var(--am)"></b><span>133</span></div>
+      <div class="tk" style="left:83.33%"><em class="cy">Bit 0</em><b style="background:var(--cy)"></b><span>140</span></div>
+      <div class="pt"><span>blok = 130</span><b></b></div>
+      <div class="mv mv0 cy" style="left:42%">Sisipkan Bit 0 → 126 (−4)</div>
+      <div class="mv mv1 am" style="left:60%">Sisipkan Bit 1 → 133 (+3)</div>
+    </div>
+    <div class="sw a" style="--d:12.4s">
+      <div><i style="background:rgb(130,130,130)"></i>Kecerahan 130</div>
+      <div><i style="background:rgb(133,133,133)"></i>Kecerahan 133</div>
+      <div style="max-width:30vw;text-align:left;align-self:center" class="big">👁 Mata: <span style="color:var(--mut)">sama saja</span><br>🤖 Mesin: <span class="am">posisi di kisi Bit 1</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 GRID & HANN -->
+<section class="scene" data-t="20" data-n="Grid & Jendela Hann">
+  <h1 class="a">TAHAN PERUBAHAN UKURAN <span class="cy">(1080p → 480p)</span></h1>
+  <p class="sub a" style="--d:.4s">Grid Relatif 40 × 24 • Jendela Hann • Redundansi 5×</p>
+  <div class="body">
+    <div style="display:flex;flex-direction:column;gap:14px;flex:1;align-items:flex-start">
+      <div class="a" style="--d:.8s;position:relative"><div class="reslbl"><span class="rA">1080p · 960 blok</span><span class="rB am" style="position:absolute;left:0;width:40vw">480p · grid ikut mengecil, posisi blok tetap</span></div></div>
+      <div class="a" style="--d:1s"><div class="vframe"></div></div>
+    </div>
+    <div class="a" style="--d:6s;display:flex;flex-direction:column;align-items:center;gap:12px">
+      <div class="hann"><span style="left:50%;top:50%;transform:translate(-50%,-50%);color:#0F172A">bobot 1</span><span style="left:6px;top:6px;color:var(--mut)">bobot 0</span></div>
+      <p class="sub" style="max-width:22vw;text-align:center">Terang di tengah, gelap di tepi → tidak bocor ke blok tetangga saat blur/resize</p>
+    </div>
+    <div class="a" style="--d:11s;position:relative;width:min(420px,30vw);aspect-ratio:16/9.6" id="rep">
+      <div class="vframe" style="width:100%;animation:none"></div>
+      <p class="sub" style="position:absolute;top:104%;left:0">1 bit → <b class="am">5 salinan</b> di blok acak (permutasi seed tetap)</p>
+    </div>
+  </div>
+</section>
+
+<!-- 6 Ed25519 + pHash -->
+<section class="scene" data-t="20" data-n="Ed25519 + pHash">
+  <h1 class="a">MENCEGAH <span class="ro">PEMALSUAN</span> &amp; PENEMPELAN ULANG</h1>
+  <p class="sub a" style="--d:.4s">Tanda Tangan Digital Ed25519 + Sidik Jari Visual (pHash)</p>
+  <div class="body" style="gap:4vw">
+    <div class="card doc a" style="--d:1s">
+      <div class="big cy" style="margin-bottom:8px">📄 Manifest</div>
+      <div class="row"><span>Media</span><b>KNUS</b></div>
+      <div class="row"><span>Judul</span><b>Banjir mulai surut</b></div>
+      <div class="row"><span>Tanggal</span><b>2026-12-12</b></div>
+      <div class="row"><span>Pesan Hex</span><b class="mono">4b4e5553…</b></div>
+      <div class="key a" style="--d:3s;margin-top:12px">🔐 Kunci <b class="ro">privat</b> penerbit →</div>
+      <div class="stamp pop" style="--d:4s">σ TERTANDA</div>
+      <div class="key a" style="--d:5.4s;margin-top:10px">🔓 Siapa pun cek pakai kunci <b class="em">publik</b> ✓<br>🦹 Pemalsu tanpa kunci privat ✗</div>
+    </div>
+    <div class="a" style="--d:7.5s;display:flex;flex-direction:column;gap:2.4vh">
+      <div class="big">Segel ditempel ke video hoaks? <span class="cy">Cek sidik jari tiap detik.</span></div>
+      <div class="hrow">
+        <div class="hcol">1 detik video<div class="vidg" style="width:min(150px,11vw)"></div><span class="cy" style="font-size:clamp(16px,1.5vw,24px)">↓ diringkas 8×8</span></div>
+        <div class="hcol">pHash Manifest<div class="hg" id="hM"></div></div>
+        <div class="hcol a" style="--d:10s">Video asli<div class="hg" id="hA"></div><span class="badge ok pop" style="--d:11.5s">d<sub>H</sub> = 2 ≤ 12 · LOLOS</span></div>
+        <div class="hcol a" style="--d:13s">Video tempelan<div class="hg" id="hB"></div><span class="badge bad pop" style="--d:14.5s">d<sub>H</sub> ≈ 30 · PALSU</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 PUTUSAN + OUTRO -->
+<section class="scene" data-t="15" data-n="3 Putusan">
+  <h1 class="a">HASIL VERIFIKASI <span class="cy">DALAM HITUNGAN DETIK</span></h1>
+  <div class="body" style="flex-direction:column">
+    <div class="tl">
+      <div class="tlrow a" style="--d:.8s"><div class="badge ok">✓ ASLI</div>
+        <div><div class="bar"><div class="fill" style="background:var(--em);--w:100%;--d:1.2s"></div></div><p class="note">Teks utuh, tanda tangan valid, visual tiap detik cocok. Contoh: diteruskan lewat WhatsApp.</p></div></div>
+      <div class="tlrow a" style="--d:3.2s"><div class="badge warn">⚠ DIUBAH</div>
+        <div><div class="bar"><div class="fill" style="background:var(--em);--w:100%;--d:3.6s"></div><div class="fill" style="left:30%;background:var(--ro);--w:20%;--d:5s"></div></div><div class="ticks"><span>0:00</span><span>0:03</span><span>0:05</span><span>0:10</span></div><p class="note">Adegan pada detik 3–5 telah diganti/dipotong.</p></div></div>
+      <div class="tlrow a" style="--d:6.4s"><div class="badge bad">✗ PALSU</div>
+        <div><div class="bar"><div class="fill" style="background:var(--ro);--w:100%;--d:6.8s"></div></div><p class="note">Tidak ditemukan segel penerbit resmi atau tanda tangan tidak valid.</p></div></div>
+    </div>
+  </div>
+  <div class="outro">
+    <div class="logo">AH<span>O</span>X</div>
+    <div class="big cy">Anti Hoax</div>
+    <div class="slogan">Verifikasi Keaslian Video Berita, Langsung dari Pikselnya.</div>
+  </div>
+</section>
+</div>
+
+<audio id="snd" src="ahox_audio.m4a" preload="auto"></audio>
+<div id="ctl">
+  <div id="prog"></div>
+  <button id="prev" aria-label="Adegan sebelumnya">⏮</button>
+  <button id="play" aria-label="Putar atau jeda">❚❚ Jeda</button>
+  <button id="next" aria-label="Adegan berikutnya">⏭</button>
+  <div id="dots"></div>
+  <div id="time">0:00</div>
+</div>
+
+<script>
+const S=[...document.querySelectorAll('.scene')],dur=S.map(s=>+s.dataset.t),total=dur.reduce((a,b)=>a+b);
+let cur=0,el=0,playing=true,last=performance.now();
+const $=id=>document.getElementById(id),dots=$('dots');
+// deterministic RNG
+let seed=7;const rnd=()=>((seed=seed*16807%2147483647)/2147483647);
+// adegan 2: piksel + titik segel bentuk perisai
+for(let i=0;i<160;i++){const c=document.createElement('i');const l=25+rnd()*40;c.style.background=`hsl(${195+rnd()*30} 70% ${l}%)`;$('pix').appendChild(c)}
+const sh=[[50,18],[36,24],[64,24],[28,34],[72,34],[30,50],[70,50],[36,64],[64,64],[44,74],[56,74],[50,82],[50,40],[42,50],[50,58],[58,46]];
+sh.forEach(([x,y],k)=>{const d=document.createElement('span');d.className='dot';d.style.left=x+'%';d.style.top=y+'%';d.style.setProperty('--d',(2+k*.12)+'s');$('shield').appendChild(d)});
+// adegan 3: blok luma
+for(let i=0;i<12;i++){const b=document.createElement('i');const v=60+Math.round(rnd()*120);b.style.background=`rgb(${v},${v+8},${v+20})`;$('blocks').appendChild(b)}
+// adegan 5: 5 salinan bit ke blok acak
+[[.12,.2],[.7,.15],[.35,.62],[.85,.7],[.55,.4]].forEach(([x,y],k)=>{
+  const t=document.createElement('div');t.className='tgt';t.style.left=x*100+'%';t.style.top=y*100+'%';t.style.setProperty('--d',(12+k*.35)+'s');$('rep').appendChild(t);
+  const c=document.createElement('div');c.className='chip';c.textContent='1';c.style.setProperty('--d',(12+k*.35)+'s');
+  c.style.setProperty('--tx',`calc(${(x-.46)*100}% * 4.2)`);c.style.setProperty('--ty',`calc(${(y-.42)*100}% * 2.6)`);$('rep').appendChild(c)});
+// adegan 6: pHash 8x8
+const base=[...Array(64)].map(()=>rnd()<.5?1:0);
+function grid(id,flip){const g=$(id);const fl=new Set();while(fl.size<flip)fl.add(Math.floor(rnd()*64));base.forEach((b,i)=>{const c=document.createElement('i');const v=fl.has(i)?1-b:b;if(v)c.className='on1';if(fl.has(i))c.classList.add('diff');g.appendChild(c)})}
+grid('hM',0);grid('hA',2);grid('hB',30);
+// navigasi
+S.forEach((s,i)=>{const b=document.createElement('button');b.textContent=(i+1)+'. '+s.dataset.n;b.onclick=()=>go(i);dots.appendChild(b)});
+const audio=$('snd'),start=i=>dur.slice(0,i).reduce((a,b)=>a+b,0);
+function go(i){cur=(i+S.length)%S.length;el=0;S.forEach(s=>s.classList.remove('on'));void document.body.offsetWidth;S[cur].classList.add('on');
+  [...dots.children].forEach((b,j)=>b.classList.toggle('cur',j===cur));audio.currentTime=start(cur)}
+function setPlay(p){playing=p;document.body.classList.toggle('paused',!p);$('play').textContent=p?'❚❚ Jeda':'▶ Putar';last=performance.now();
+  if(p){audio.currentTime=start(cur)+el;audio.play().catch(()=>{})}else audio.pause()}
+// dipakai renderer MP4: lompat ke detik T secara deterministik
+window.seek=T=>{let i=0;while(i<S.length-1&&T>=start(i+1))i++;if(i!==cur||T<start(i)+el-0.001)go(i);el=T-start(i);
+  document.getAnimations().forEach(a=>{try{a.currentTime=el*1000}catch(e){}});$('prog').style.width=(T/total*100)+'%';$('time').textContent=fmt(T)+' / '+fmt(total)};
+$('play').onclick=()=>setPlay(!playing);$('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);
+addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();setPlay(!playing)}if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+const fmt=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+function tick(now){if(playing){el+=(now-last)/1000;if(el>=dur[cur]){if(cur<S.length-1)go(cur+1);else{el=dur[cur];setPlay(false)}}}last=now;
+  const t=dur.slice(0,cur).reduce((a,b)=>a+b,0)+el;$('prog').style.width=(t/total*100)+'%';$('time').textContent=fmt(t)+' / '+fmt(total);requestAnimationFrame(tick)}
+const h=+(location.hash.match(/s=(\d)/)||[])[1];go(h?h-1:0);
+// browser memblokir audio sebelum ada klik: mulai dalam keadaan jeda, klik ▶ untuk memutar dengan suara
+setPlay(false);
+if(!location.hash.includes('render'))requestAnimationFrame(tick);
+</script>
+</body>
+</html>
